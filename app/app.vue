@@ -1,5 +1,5 @@
 <template>
-  <div class="h-dvh w-full bg-silver-950">
+  <div class="min-h-dvh w-full bg-silver-950">
     <NuxtRouteAnnouncer />
     <NuxtPage />
   </div>
