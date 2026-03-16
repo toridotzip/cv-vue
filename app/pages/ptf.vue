@@ -1,82 +1,95 @@
 <script setup>
-import PortfolioImageGrid from '~/components/PortfolioImageGrid.vue';
-import PortfolioVideo from '~/components/PortfolioVideo.vue';
-import PortfolioGalleryCard from '~/components/PortfolioGalleryCard.vue';
-import TitleHeader from "~/components/TitleHeader";
+import PortfolioImageGrid from "~/components/PortfolioImageGrid.vue";
+import PortfolioVideo from "~/components/PortfolioVideo.vue";
+import PortfolioGalleryCard from "~/components/PortfolioGalleryCard.vue";
+import TitleHeader from "~/components/TitleHeader.vue";
+import ImageModal from "~/components/ImageModal.vue";
+
 const activeSection = ref(null);
+const showModal = ref(false);
+const modalSrc = ref("");
 
 const sections = {
-  people: {
-    label: 'People',
-    group: 'Photo',
-    type: 'images',
-    images: [
-      { src: '/photo/port/photo01.webp' },
-      { src: '/photo/port/photo05.webp' },
-      { src: '/photo/port/photo02.webp' },
-      { src: '/photo/port/photo03.webp' },
-      { src: '/photo/port/photo07.webp' },
-      { src: '/photo/port/photo06.webp' },
-    ]
-  },
-  places: {
-    label: 'Places',
-    group: 'Photo',
-    type: 'images',
-    images: [
-      { src: '/photo/land/photo08.webp' },
-      { src: '/photo/land/photo06.webp', alt: 'an overgrown landscape framed by a weathered window of an abandoned building. the decayed edges of the frame contrast with the lush foliage outside. wild plants reclaim the space, evoking a sense of nature overtaking forgotten ruins.' },
-      { src: '/photo/land/photo04.webp' },
-      { src: '/photo/land/photo05.webp' },
-      { src: '/photo/land/photo02.webp' },
-      { src: '/photo/land/photo01.webp' },
-    ]
-  },
-  newerror: {
-    label: 'A New Error',
-    group: 'Generative',
-    type: 'images',
-    description: 'Macro photographs documenting the build process of a eurorack video synthesizer, distorted until unrecognizable by said synth. Exhibited at /’fu:bar/ 2021. Full series presented in a digital gallery, downloadable at <a href="https://etc-vi.itch.io/newerror" target="_blank">itch.io</a>.',
-    images: [
-      { src: '/arts/synth01.webp', alt: 'a video synthesizer with many patch cables plugged into it, standing ontop of a crt tv.' },
-      { src: '/arts/synth02.webp' },
-      { src: '/arts/synth03.webp' },
-      { src: '/arts/synth04.webp' },
-    ]
-  },
-  databending: {
-    label: 'Databending',
-    group: 'Generative',
-    type: 'images',
-    images: [
-      { src: '/arts/gen05.webp' },
-      { src: '/arts/gen02.webp' },
-      { src: '/arts/gen03.webp' },
-      { src: '/arts/gen06.webp' },
-      { src: '/arts/gen08.webp' },
-      { src: '/arts/gen01.webp' },
-    ]
-  },
-  leder: {
-    label: 'Frank Leder',
-    group: 'Video',
-    type: 'video',
-    vimeoId: '370303662',
-    description: 'Collaboration between fashion designer Frank Leder and winery Wasenhaus.',
-  },
-  achtung: {
-    label: 'Achtung Mode',
-    group: 'Video',
-    type: 'video',
-    vimeoId: '506341331',
-    description: 'For Achtung Mode <a href="https://www.achtung-mode.com/product/schneewittchen-im-schwarzwald/" target="_blank">No. 40.</a>',
-  },
-  gallery: {
-    label: 'Gallery',
-    group: 'Interactive',
-    type: 'gallery',
-  }
-}
+	people: {
+		label: "People",
+		group: "Photo",
+		type: "images",
+		images: [
+			{ src: "/photo/port/photo01.webp" },
+			{ src: "/photo/port/photo05.webp" },
+			{ src: "/photo/port/photo02.webp" },
+			{ src: "/photo/port/photo03.webp" },
+			{ src: "/photo/port/photo07.webp" },
+			{ src: "/photo/port/photo06.webp" },
+		],
+	},
+	places: {
+		label: "Places",
+		group: "Photo",
+		type: "images",
+		images: [
+			{ src: "/photo/land/photo08.webp" },
+			{
+				src: "/photo/land/photo06.webp",
+				alt: "an overgrown landscape framed by a weathered window of an abandoned building. the decayed edges of the frame contrast with the lush foliage outside. wild plants reclaim the space, evoking a sense of nature overtaking forgotten ruins.",
+			},
+			{ src: "/photo/land/photo04.webp" },
+			{ src: "/photo/land/photo05.webp" },
+			{ src: "/photo/land/photo02.webp" },
+			{ src: "/photo/land/photo01.webp" },
+		],
+	},
+	newerror: {
+		label: "A New Error",
+		group: "Generative",
+		type: "images",
+		description:
+			'Macro photographs documenting the build process of a eurorack video synthesizer, distorted until unrecognizable by said synth. Exhibited at /’fu:bar/ 2021. Full series presented in a digital gallery, downloadable at <a href="https://etc-vi.itch.io/newerror" target="_blank">itch.io</a>.',
+		images: [
+			{
+				src: "/arts/synth01.webp",
+				alt: "a video synthesizer with many patch cables plugged into it, standing ontop of a crt tv.",
+			},
+			{ src: "/arts/synth02.webp" },
+			{ src: "/arts/synth03.webp" },
+			{ src: "/arts/synth04.webp" },
+		],
+	},
+	databending: {
+		label: "Databending",
+		group: "Generative",
+		type: "images",
+		images: [
+			{ src: "/arts/gen05.webp" },
+			{ src: "/arts/gen02.webp" },
+			{ src: "/arts/gen03.webp" },
+			{ src: "/arts/gen06.webp" },
+			{ src: "/arts/gen08.webp" },
+			{ src: "/arts/gen01.webp" },
+		],
+	},
+	leder: {
+		label: "Frank Leder",
+		group: "Video",
+		type: "video",
+		vimeoId: "370303662",
+		description:
+			"Collaboration between fashion designer Frank Leder and winery Wasenhaus.",
+	},
+	achtung: {
+		label: "Achtung Mode",
+		group: "Video",
+		type: "video",
+		vimeoId: "506341331",
+		description:
+			'For Achtung Mode <a href="https://www.achtung-mode.com/product/schneewittchen-im-schwarzwald/" target="_blank">No. 40.</a>',
+	},
+	gallery: {
+		label: "Gallery",
+		group: "Interactive",
+		type: "gallery",
+	},
+};
 
 // Group sections by category for rendering the nav
 const groups = computed(() => {
@@ -88,7 +101,9 @@ const groups = computed(() => {
 	return grouped;
 });
 
-const active = computed(() => activeSection.value ? sections[activeSection.value] : null)
+const active = computed(() =>
+	activeSection.value ? sections[activeSection.value] : null
+);
 
 function toggle(key) {
 	activeSection.value = activeSection.value === key ? null : key;
@@ -101,7 +116,7 @@ useHead({ title: "portfolio - viktoria k." });
 	<div
 		class="min-h-dvh flex flex-col justify-between max-w-lg font-mono text-xs/tight md:text-base/5 pt-[10vh] md:pt-[16vh] mx-2 md:mx-auto py-8">
 		<main class="mx-2 body">
-      <TitleHeader subhead="Portfolio" />
+			<TitleHeader subhead="Portfolio" />
 
 			<div class="flex flex-row justify-between">
 				<div
@@ -111,10 +126,13 @@ useHead({ title: "portfolio - viktoria k." });
 					<h2 class="pt-2 subhead lowercase">{{ group }}</h2>
 					<div class="pt-2 pl-2 flex flex-col">
 						<a
-							v-for="item in items" :key="item.key"
-							class="cursor-pointer pt-2 first:pt-0" :class="{
-							'text-silver-700': activeSection === item.key }"
-							@click="toggle(item.key)" >
+							v-for="item in items"
+							:key="item.key"
+							class="cursor-pointer pt-2 first:pt-0"
+							:class="{
+								'text-silver-700': activeSection === item.key,
+							}"
+							@click="toggle(item.key)">
 							{{ item.label }}
 						</a>
 					</div>
@@ -127,7 +145,8 @@ useHead({ title: "portfolio - viktoria k." });
 				<PortfolioImageGrid
 					v-if="active.type === 'images'"
 					:images="active.images"
-          :description="active.description" />
+					:description="active.description"
+					@image-click="src => { modalSrc = src; showModal = true }" />
 				<PortfolioVideo
 					v-else-if="active.type === 'video'"
 					:vimeo-id="active.vimeoId"
@@ -139,5 +158,9 @@ useHead({ title: "portfolio - viktoria k." });
 		<div class="flex flex-row justify-between mx-2 mb-6 mt-auto">
 			<NuxtLink to="/">../</NuxtLink>
 		</div>
+		<ImageModal
+			:show="showModal"
+			:src="modalSrc"
+			@close="showModal = false" />
 	</div>
 </template>
