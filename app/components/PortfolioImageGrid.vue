@@ -1,0 +1,25 @@
+<script setup>
+defineProps({
+	images: Array,
+  description: String,
+});
+</script>
+
+<template>
+	<div class="flex flex-col justify-between py-4">
+    <p class="pb-4" v-html="description" />
+		<div class="columns-2 sm:columns-3 gap-4 pt-2 md:pt-0">
+			<a
+				v-for="image in images"
+				:key="image.src"
+				:href="image.src">
+				<NuxtImg
+					class="h-auto max-w-full rounded-lg hover:blur-lg transition-[filter] ease-in-out duration-2000 mb-4"
+					loading="lazy"
+					decoding="async"
+					:src="image.src"
+					:alt="image.alt ?? ''" />
+			</a>
+		</div>
+	</div>
+</template>
