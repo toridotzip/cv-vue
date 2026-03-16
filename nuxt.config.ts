@@ -22,4 +22,21 @@ export default defineNuxtConfig({
       ],
     },
   },
+
+  image: {
+    provider: 'none',
+  },
+  
+  nitro: {
+    prerender: {  // keep building even if a route errors
+      crawlLinks: true,
+    },
+    hooks: {
+      'prerender:generate'(route) {
+        if (route.error) {
+          console.error('Prerender error on', route.route, route.error)
+        }
+      }
+    },
+  },
 })
