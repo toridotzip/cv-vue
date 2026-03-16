@@ -41,16 +41,7 @@
         @apply transition duration-300 ease-in-out
     }
 
-    footer {
-        padding: calc(1.5em * 2) 0 2vh;
-    }
-
-    footer a {
-        text-decoration: none;
-        border: none;
-    }
-
-    main .caret {
+    .caret {
         animation: 1s step-end infinite blink;
     }
 

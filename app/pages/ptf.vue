@@ -2,6 +2,7 @@
 import PortfolioImageGrid from '~/components/PortfolioImageGrid.vue';
 import PortfolioVideo from '~/components/PortfolioVideo.vue';
 import PortfolioGalleryCard from '~/components/PortfolioGalleryCard.vue';
+import TitleHeader from "~/components/TitleHeader";
 const activeSection = ref(null);
 
 const sections = {
@@ -100,9 +101,7 @@ useHead({ title: "portfolio - viktoria k." });
 	<div
 		class="min-h-dvh flex flex-col justify-between max-w-lg font-mono text-xs/tight md:text-base/5 pt-[10vh] md:pt-[16vh] mx-2 md:mx-auto py-8">
 		<main class="mx-2 body">
-			<h1 class="head">Viktoria Köhler<span class="caret">_</span></h1>
-			<p>Portfolio</p>
-			<p class="pt-4 pb-2">-</p>
+      <TitleHeader subhead="Portfolio" />
 
 			<div class="flex flex-row justify-between">
 				<div
