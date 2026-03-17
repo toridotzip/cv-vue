@@ -14,18 +14,12 @@ const emit = defineEmits(["close"]);
 				v-if="show"
 				class="cursor-[url(/close.svg),pointer] fixed inset-0 z-50 flex items-center justify-center bg-black/85 text-gray-100 backdrop-blur-xs p-10"
 				@click.self="emit('close')">
-				<div class="absolute top-3 right-3">
-					<button
-						class="flex items-center p-2 hover:cursor-pointer"
-						aria-label="Close"
-						@click="emit('close')">
-						<span class="material-symbols-outlined"> close </span>
-					</button>
-				</div>
 				<div
 					class="w-full h-full flex flex-col-reverse items-center justify-center"
 					@click.self="emit('close')">
-					<Transition name="scale" appear>
+					<Transition
+						name="scale"
+						appear>
 						<NuxtImg
 							v-if="show && src"
 							:src="src"
