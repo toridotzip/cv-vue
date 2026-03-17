@@ -5,7 +5,7 @@
 				src="/portr.png"
 				alt="Portrait of Viktoria Köhler"
                 quality="100"
-				class="object-cover w-[15vh] h-[15vh] md:w-[20vh] md:h-[20vh] ml-2  md:absolute md:top-0 md:right-4" />
+				class="portrait-floating object-cover w-[15vh] h-[15vh] md:w-[15vh] md:h-[15vh] ml-2  md:absolute md:top-0 md:right-4" />
 		</div>
 	</div>
 </template>
