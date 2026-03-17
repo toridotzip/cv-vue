@@ -14,7 +14,7 @@ const emit = defineEmits(['image-click']);
 			<div
 				v-for="image in images"
 				:key="image.src"
-        class="cursor-pointer"
+        class="cursor-[url(/add.svg),pointer]"
 				@click="(e) => { emit('image-click', image.src) }">
 				<NuxtImg
 					class="h-auto max-w-full rounded-lg hover:blur-lg transition-[filter] ease-in-out duration-2000 mb-4"
