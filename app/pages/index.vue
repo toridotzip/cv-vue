@@ -10,7 +10,7 @@ const headContent = `
     <a href="mailto:mail@tori.zip">mail@tori.zip</a> |
     <a href="https://matrix.to/#/@etcvi:matrix.tori.zip" target="_blank">@etcvi:matrix.tori.zip</a>
   </p>
-`
+`;
 </script>
 
 <template>
@@ -22,7 +22,6 @@ const headContent = `
 				<TitleHeader
 					subhead="Berlin, De"
 					:content="headContent" />
-
 				<p class="pt-2"><NuxtLink to="/cv">Résumé</NuxtLink></p>
 				<p class="pt-2"><NuxtLink to="/ptf">Portfolio</NuxtLink></p>
 				<p class="pt-2">
@@ -36,3 +35,9 @@ const headContent = `
 		</div>
 	</div>
 </template>
+
+<style>
+.portrait-container {
+	view-transition-name: portrait-floating;
+}
+</style>

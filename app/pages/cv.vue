@@ -10,7 +10,7 @@ const headContent = `
 					<a href="https://cv.tori.zip">cv.tori.zip</a> |
 					<a href="mailto:mail@tori.zip">mail@tori.zip</a>
 				</p>
-`
+`;
 
 useHead({
 	title: "cv - viktoria k.",
@@ -20,11 +20,12 @@ useHead({
 <template>
 	<div class="h-dvh flex flex-col pt-[10vh] md:pt-4">
 		<PortraitFloating />
-		
+
 		<div
 			class="flex flex-col justify-between max-w-lg font-mono text-xs/tight md:text-base/5 md:pt-[16vh] mx-4 md:mx-auto body min-h-0 flex-1">
-			<TitleHeader subhead="Berlin, DE" :content="headContent" />
-			
+			<TitleHeader
+				subhead="Berlin, DE"
+				:content="headContent" />
 
 			<div class="overflow-y-auto my-2 flex-1 min-h-0">
 				<h2 class="pt-2 head lowercase">Profile</h2>
