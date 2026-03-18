@@ -114,46 +114,55 @@ useHead({ title: "portfolio - viktoria k." });
 
 <template>
 	<div
-		class="min-h-dvh flex flex-col justify-between max-w-lg font-mono text-xs/tight md:text-base/5 pt-[10vh] md:pt-[16vh] mx-2 md:mx-auto py-8">
-		<main class="mx-2 body">
-			<TitleHeader subhead="Portfolio" />
+		class="min-h-dvh flex flex-col justify-between max-w-lg font-mono text-xs/tight md:text-base/5 pt-[10vh] md:pt-4 mx-2 md:mx-auto py-8">
+		<div class="md:pt-[16vh]">
+			<main class="mx-2 body">
+				<TitleHeader subhead="Portfolio" />
 
-			<div class="flex flex-row justify-between">
-				<div
-					v-for="(items, group) in groups"
-					:key="group"
-					class="flex flex-col justify-baseline">
-					<h2 class="pt-2 subhead lowercase">{{ group }}</h2>
-					<div class="pt-2 pl-2 flex flex-col">
-						<a
-							v-for="item in items"
-							:key="item.key"
-							class="cursor-pointer pt-2 first:pt-0"
-							:class="{
-								'text-silver-700': activeSection === item.key,
-							}"
-							@click="toggle(item.key)">
-							{{ item.label }}
-						</a>
+				<div class="flex flex-row justify-between">
+					<div
+						v-for="(items, group) in groups"
+						:key="group"
+						class="flex flex-col justify-baseline">
+						<h2 class="pt-2 subhead lowercase">{{ group }}</h2>
+						<div class="pt-2 pl-2 flex flex-col">
+							<a
+								v-for="item in items"
+								:key="item.key"
+								class="cursor-pointer pt-2 first:pt-0"
+								:class="{
+									'text-silver-700':
+										activeSection === item.key,
+								}"
+								@click="toggle(item.key)">
+								{{ item.label }}
+							</a>
+						</div>
 					</div>
 				</div>
-			</div>
 
-			<p class="pt-4">-</p>
+				<p class="pt-4">-</p>
 
-			<template v-if="active">
-				<PortfolioImageGrid
-					v-if="active.type === 'images'"
-					:images="active.images"
-					:description="active.description"
-					@image-click="src => { modalSrc = src; showModal = true }" />
-				<PortfolioVideo
-					v-else-if="active.type === 'video'"
-					:vimeo-id="active.vimeoId"
-					:description="active.description" />
-				<PortfolioGalleryCard v-else-if="active.type === 'gallery'" />
-			</template>
-		</main>
+				<template v-if="active">
+					<PortfolioImageGrid
+						v-if="active.type === 'images'"
+						:images="active.images"
+						:description="active.description"
+						@image-click="
+							(src) => {
+								modalSrc = src;
+								showModal = true;
+							}
+						" />
+					<PortfolioVideo
+						v-else-if="active.type === 'video'"
+						:vimeo-id="active.vimeoId"
+						:description="active.description" />
+					<PortfolioGalleryCard
+						v-else-if="active.type === 'gallery'" />
+				</template>
+			</main>
+		</div>
 
 		<div class="flex flex-row justify-between mx-2 mb-6 mt-auto">
 			<NuxtLink to="/">../</NuxtLink>
