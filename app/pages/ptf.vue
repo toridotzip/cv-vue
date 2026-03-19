@@ -5,9 +5,16 @@ import PortfolioGalleryCard from "~/components/PortfolioGalleryCard.vue";
 import TitleHeader from "~/components/TitleHeader.vue";
 import ImageModal from "~/components/ImageModal.vue";
 
+import { gsap } from "gsap";
+import { SplitText } from "gsap/SplitText";
+gsap.registerPlugin(SplitText);
+
 const activeSection = ref(null);
 const showModal = ref(false);
 const modalSrc = ref("");
+
+useHead({ title: "portfolio - viktoria k." });
+
 
 const sections = {
 	people: {
@@ -109,7 +116,25 @@ function toggle(key) {
 	activeSection.value = activeSection.value === key ? null : key;
 }
 
-useHead({ title: "portfolio - viktoria k." });
+watch(
+  () => active.value?.type === 'images',
+  async (shouldShow) => {
+    if (shouldShow) {
+      await nextTick();
+      
+      const split = SplitText.create(".split", {
+        type: "lines, words"
+      });
+      
+      gsap.from(split.words, {
+        duration: 0.5,
+        y: 100,
+        autoAlpha: 0,
+        stagger: 0.1
+      });
+    }
+  }
+);
 </script>
 
 <template>
@@ -140,6 +165,12 @@ useHead({ title: "portfolio - viktoria k." });
 						</div>
 					</div>
 				</div>
+
+				<p 
+					v-if="active?.type === 'images'"
+					class="split pt-4 md:hidden">
+						Tap images to enlarge them.
+				</p>
 
 				<p class="pt-4">-</p>
 
