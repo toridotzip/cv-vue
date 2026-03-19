@@ -12,7 +12,7 @@ const emit = defineEmits(["close"]);
 		<Transition name="fade">
 			<div
 				v-if="show"
-				class="cursor-[url(/close.svg)_12_12,pointer] fixed inset-0 z-50 flex items-center justify-center bg-black/85 text-gray-100 backdrop-blur-xs p-10"
+				class="cursor-[url(/close.svg)_12_12,pointer] fixed inset-0 z-50 flex items-center justify-center bg-black/85 text-gray-100 backdrop-blur-xs p-4 md:p-10"
 				@click.self="emit('close')">
 				<div
 					class="w-full h-full flex flex-col-reverse items-center justify-center"
