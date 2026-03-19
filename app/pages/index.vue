@@ -37,7 +37,4 @@ const headContent = `
 </template>
 
 <style>
-.portrait-container {
-	view-transition-name: portrait-floating;
-}
 </style>

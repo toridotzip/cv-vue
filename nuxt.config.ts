@@ -5,7 +5,9 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
 
   css: ['./app/assets/css/base.css', './app/assets/css/tailwind.css'],
-  modules: ['@nuxt/a11y', '@nuxt/eslint', '@nuxt/image'],
+  modules: [
+    '@nuxt/a11y', 
+    '@nuxt/eslint', '@nuxt/image'],
   vite: {
     plugins: [
       tailwindcss(),
@@ -23,9 +25,12 @@ export default defineNuxtConfig({
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=close'},
       ],
     },
+    pageTransition: { name: 'page', mode: 'out-in' },
   },
 
   spaLoadingTemplate: './spaLoadingTemplate.html',
+
+  devServer: { port: 10100 },
 
   nitro: {
     prerender: {  
