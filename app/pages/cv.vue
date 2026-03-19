@@ -18,9 +18,8 @@ useHead({
 </script>
 
 <template>
-	<div class="h-dvh flex flex-col pt-[10vh] md:pt-4">
+	<div class="min-h-dvh flex flex-col pt-[10vh] md:pt-4 pb-2">
 		<PortraitFloating />
-
 		<div
 			class="flex flex-col justify-between max-w-lg font-mono text-xs/tight md:text-base/5 md:pt-[16vh] mx-2 md:mx-auto body min-h-0 flex-1">
 			<main class="mx-2 body">
@@ -94,11 +93,12 @@ useHead({
 
 			<footer
 				class="flex flex-row justify-between mx-2 my-6 flex-shrink-0">
-				<NuxtLink to="/">../</NuxtLink>
+				<NuxtLink to="/" class="p-2 -m-2">../</NuxtLink>
 				<NuxtLink
 					to="/koehler_viktoria_resume.pdf"
 					external
 					target="_blank"
+					class="p-2 -m-2"
 					>Download PDF</NuxtLink
 				>
 			</footer>

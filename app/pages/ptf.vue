@@ -169,7 +169,7 @@ watch(
 				<p 
 					v-if="active?.type === 'images'"
 					class="split pt-4 md:hidden">
-						Tap images to enlarge them.
+						Tap images to enlarge them, then tap anywhere to close.
 				</p>
 
 				<p class="pt-4">-</p>
@@ -196,7 +196,7 @@ watch(
 		</div>
 
 		<div class="flex flex-row justify-between mx-2 mb-6 mt-auto">
-			<NuxtLink to="/">../</NuxtLink>
+			<NuxtLink to="/" class="p-2 -m-2">../</NuxtLink>
 		</div>
 		<ImageModal
 			:show="showModal"
