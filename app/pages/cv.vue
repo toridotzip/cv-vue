@@ -18,7 +18,7 @@ useHead({
 </script>
 
 <template>
-	<div class="min-h-dvh flex flex-col pt-[10vh] md:pt-4 pb-2">
+	<div class="min-h-dvh flex flex-col pt-[3vh] md:pt-4 pb-2">
 		<PortraitFloating />
 		<div
 			class="flex flex-col justify-between max-w-lg font-mono text-xs/tight md:text-base/5 md:pt-[16vh] mx-2 md:mx-auto body min-h-0 flex-1">

@@ -14,7 +14,7 @@ const headContent = `
 </script>
 
 <template>
-	<div class="pt-[10vh] md:pt-4">
+	<div class="pt-[3vh] md:pt-4">
 		<PortraitFloating />
 		<div
 			class="max-w-lg font-mono text-xs/tight md:text-base/5 md:pt-[16vh] mx-2 md:mx-auto pb-8">
@@ -35,6 +35,3 @@ const headContent = `
 		</div>
 	</div>
 </template>
-
-<style>
-</style>
