@@ -1,1 +1,0 @@
-import{P as e}from"./BddNYaJt.js";import{o,c as r,b as a,R as s}from"#entry";import"./DrV4RDZQ.js";import"./DlAUqK2U.js";const u={__name:"default",setup(l){return(t,n)=>(o(),r("div",null,[a(e),s(t.$slots,"default")]))}};export{u as default};
