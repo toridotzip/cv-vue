@@ -1,63 +1,68 @@
 @import "tailwindcss";
 
 @theme {
-    --color-silver-50: oklch(97.91% 0 0);
-    --color-silver-100: oklch(95.51% 0 0);
-    --color-silver-200: oklch(90.37% 0 0);
-    --color-silver-300: oklch(79.21% 0 0);
-    --color-silver-400: oklch(74.76% 0 0);
-    --color-silver-500: oklch(58.63% 0 0);
-    --color-silver-600: oklch(62.68% 0 0);
-    --color-silver-700: oklch(50.86% 0 0);
-    --color-silver-800: oklch(39.42% 0 0);
-    --color-silver-900: oklch(30.71% 0 0);
-    --color-silver-950: oklch(15.91% 0 0);
+	--color-silver-50: oklch(97.91% 0 0);
+	--color-silver-100: oklch(95.51% 0 0);
+	--color-silver-200: oklch(90.37% 0 0);
+	--color-silver-300: oklch(79.21% 0 0);
+	--color-silver-400: oklch(74.76% 0 0);
+	--color-silver-500: oklch(58.63% 0 0);
+	--color-silver-600: oklch(62.68% 0 0);
+	--color-silver-700: oklch(50.86% 0 0);
+	--color-silver-800: oklch(39.42% 0 0);
+	--color-silver-900: oklch(30.71% 0 0);
+	--color-silver-950: oklch(15.91% 0 0);
+
+	--breakpoint-3xl: 130rem;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-    a {
-        @apply underline decoration-dotted decoration-from-font underline-offset-2 transition duration-300 ease-in-out ;
-    }
+	a {
+		@apply underline decoration-dotted decoration-from-font underline-offset-2 transition duration-300 ease-in-out;
+	}
 
-    a:hover {
-        @apply text-emerald-500;
-    }
+	a:hover {
+		@apply text-emerald-500;
+	}
 
-    .head, a {
-        @apply text-silver-100
-    }
+	.head,
+	a {
+		@apply text-silver-100;
+	}
 
-    .subhead {
-        @apply text-silver-700
-    }
+	.subhead {
+		@apply text-silver-700;
+	}
 
-    .body {
-        @apply text-silver-400
-    }
+	.body {
+		@apply text-silver-400;
+	}
 
-    svg {
-        @apply transition duration-300 ease-in-out
-    }
+	svg {
+		@apply transition duration-300 ease-in-out;
+	}
 
-    .caret {
-        animation: 1s step-end infinite blink;
-    }
+	.caret {
+		animation: 1s step-end infinite blink;
+	}
 
-    li::marker {
-        content: "⁎ ";
-    } 
+	li::marker {
+		content: "⁎ ";
+	}
 }
 
-@view-transition { navigation: auto; } 
+@view-transition {
+	navigation: auto;
+}
 
 @keyframes blink {
-  0%,
-  to {
-    opacity:1
-  }
-  50% {
-    opacity:0
-  }
+	0%,
+	to {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0;
+	}
 }

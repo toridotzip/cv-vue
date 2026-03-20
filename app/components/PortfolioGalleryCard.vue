@@ -13,7 +13,7 @@
 					<NuxtImg
 						src="/Q4CE44.png"
 						alt="card-image"
-						class="h-full w-full rounded-md md:rounded-lg object-contain"/>
+						class="h-full w-full rounded-md md:rounded-lg object-contain" />
 				</NuxtLink>
 			</div>
 			<div class="flex flex-col justify-between m-4">

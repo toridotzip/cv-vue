@@ -17,6 +17,7 @@ onMounted(async () => {
 		</Transition>
 		<NuxtRouteAnnouncer />
 		<NuxtPage v-if="isReady" />
+		
 	</div>
 </template>
 
