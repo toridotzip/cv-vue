@@ -7,18 +7,17 @@ onMounted(async () => {
 </script>
 
 <template>
-	<div class="min-h-dvh w-full bg-silver-950">
-		<Transition name="fade">
-			<div
-				v-if="!isReady"
-				class="bg-silver-950 flex justify-center items-center h-vh fixed inset-0 z-50">
-				<p class="text-center text-silver-100">Loading...</p>
-			</div>
-		</Transition>
-		<NuxtRouteAnnouncer />
-		<NuxtPage v-if="isReady" />
-		
-	</div>
+  <div class="min-h-dvh w-full bg-silver-950">
+    <Transition name="fade">
+      <div
+        v-show="!isReady"
+        class="bg-silver-950 flex justify-center items-center h-vh fixed inset-0 z-50">
+        <p class="text-center text-silver-100">Loading...</p>
+      </div>
+    </Transition>
+    <NuxtRouteAnnouncer />
+    <NuxtPage />
+  </div>
 </template>
 
 <style>
