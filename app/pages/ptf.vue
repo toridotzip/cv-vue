@@ -12,6 +12,7 @@ gsap.registerPlugin(SplitText);
 const activeSection = ref(null);
 const showModal = ref(false);
 const modalSrc = ref("");
+const gridRef = ref(null);
 
 useHead({ title: "portfolio - viktoria k." });
 
@@ -175,6 +176,13 @@ function toggle(key) {
 	activeSection.value = activeSection.value === key ? null : key;
 }
 
+function handleClose() {
+   showModal.value = false;
+   setTimeout(() => {
+     gridRef.value?.resetHover();
+   }, 450); // delay tap slightly longer than 0.4s fade-leave transition
+}
+
 watch(
 	() => active.value?.type === "images",
 	async (shouldShow) => {
@@ -235,8 +243,10 @@ watch(
 				<template v-if="active">
 					<PortfolioImageGrid
 						v-if="active.type === 'images'"
+						ref="gridRef"
 						:images="active.images"
 						:description="active.description"
+						:modal-open="showModal"
 						@image-click="
 							(src) => {
 								modalSrc = src;
@@ -263,6 +273,6 @@ watch(
 		<ImageModal
 			:show="showModal"
 			:src="modalSrc"
-			@close="showModal = false" />
+			@close="handleClose" />
 	</div>
 </template>
