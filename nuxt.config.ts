@@ -20,10 +20,6 @@ export default defineNuxtConfig({
 			},
 			link: [
 				{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
-				{
-					rel: "stylesheet",
-					href: "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=close",
-				},
 			],
 		},
 		pageTransition: { name: "page", mode: "out-in" },

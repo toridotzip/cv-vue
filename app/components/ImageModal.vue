@@ -52,13 +52,4 @@ const emit = defineEmits(["close"]);
 .scale-leave-to {
 	transform: scale(0.2);
 }
-
-.material-symbols-outlined {
-	font-size: 48px;
-	font-variation-settings:
-		"FILL" 0,
-		"wght" 400,
-		"GRAD" 0,
-		"opsz" 48;
-}
 </style>
