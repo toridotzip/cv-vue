@@ -140,6 +140,7 @@ const sections = {
 		group: "Video",
 		type: "video",
 		vimeoId: "370303662",
+		thumbnail: "/wasenhaus.avif",
 		description:
 			"Collaboration between fashion designer Frank Leder and winery Wasenhaus.",
 	},
@@ -148,6 +149,7 @@ const sections = {
 		group: "Video",
 		type: "video",
 		vimeoId: "506341331",
+		thumbnail: "/rothaus.avif",
 		description:
 			'For Achtung Mode <a href="https://www.achtung-mode.com/product/schneewittchen-im-schwarzwald/" target="_blank">No. 40.</a>',
 	},
@@ -256,6 +258,7 @@ watch(
 					<PortfolioVideo
 						v-else-if="active.type === 'video'"
 						:vimeo-id="active.vimeoId"
+						:thumbnail="active.thumbnail"
 						:description="active.description" />
 					<PortfolioGalleryCard
 						v-else-if="active.type === 'gallery'" />
