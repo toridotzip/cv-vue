@@ -1,7 +1,0 @@
-User-Agent: *
-Disallow:
-
-User-agent: Googlebot-Image
-Disallow: /images/arts/*.webp$
-Disallow: /images/photo/land/*.webp$
-Disallow: /images/photo/port/*.webp$
